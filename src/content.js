@@ -27,7 +27,7 @@ export const hero = {
   },
   cv: { en: 'Download my CV', fr: 'Télécharger mon CV' },
   contact: { en: 'Get in touch', fr: 'Me contacter' },
-  location: { en: 'Renens (VD), Switzerland', fr: 'Renens (VD), Suisse' },
+  location: { en: 'Lausanne (VD), Switzerland', fr: 'Lausanne (VD), Suisse' },
   stats: [
     { value: '7+', label: { en: 'years in actuarial analytics', fr: "ans d'analyse actuarielle" } },
     { value: '2', label: { en: 'M.Sc. degrees', fr: 'masters' } },
@@ -48,22 +48,18 @@ export const about = {
       "Ce qui me motive, c'est apprendre. J'ai migré notre code de modélisation vers Azure Databricks, suivi la Machine Learning Specialization de Stanford et, en dehors du travail, je conçois des circuits électroniques et je développe Curio Snack, une application de micro-apprentissage scientifique.",
     ],
   },
-  facts: [
-    { label: { en: 'Based in', fr: 'Basé à' }, value: { en: 'Renens (VD), Switzerland', fr: 'Renens (VD), Suisse' } },
-    { label: { en: 'Currently', fr: 'Actuellement' }, value: { en: 'Life Actuary, Vaudoise Assurances', fr: 'Actuaire vie, Vaudoise Assurances' } },
-    { label: { en: 'Languages', fr: 'Langues' }, value: { en: 'French (native), English (C1), Spanish (B1)', fr: 'Français (natif), anglais (C1), espagnol (B1)' } },
-    { label: { en: 'Work permit', fr: 'Permis' }, value: { en: 'Swiss C permit', fr: 'Permis C suisse' } },
-  ],
 };
 
 export const experience = {
   title: { en: 'Experience', fr: 'Parcours' },
   kicker: { en: 'Where I have worked', fr: "Là où j'ai travaillé" },
+  showDetails: { en: 'See details', fr: 'Voir les détails' },
+  hideDetails: { en: 'Hide details', fr: 'Masquer les détails' },
   items: [
     {
       role: { en: 'Life Actuary – Analytics & Modelling', fr: 'Actuaire Vie – Analyse & Modélisation' },
       org: 'Vaudoise Assurances',
-      place: { en: 'Renens, Switzerland', fr: 'Renens, Suisse' },
+      place: { en: 'Lausanne, Switzerland', fr: 'Lausanne, Suisse' },
       date: { en: 'Feb 2019 – present', fr: "févr. 2019 – aujourd'hui" },
       current: true,
       bullets: {

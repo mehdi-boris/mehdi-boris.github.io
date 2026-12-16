@@ -240,6 +240,37 @@ textarea {
   background: var(--text);
   color: #05060a;
 }
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.view-switch:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.view-switch.is-lab {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(135deg, var(--accent), var(--accent-2)) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 0 18px -6px rgba(139, 123, 255, 0.7);
+}
+.view-switch.is-lab svg {
+  color: var(--accent);
+}
+.view-switch.is-lab:hover {
+  box-shadow: 0 0 24px -4px rgba(62, 224, 245, 0.7);
+}
 .menu-toggle {
   display: none;
   border: 0;
@@ -461,11 +492,8 @@ textarea {
 }
 
 /* About */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 40px;
-  align-items: start;
+.about-text {
+  max-width: 760px;
 }
 .about-text p {
   color: #c9ced6;
@@ -474,19 +502,62 @@ textarea {
 .about-text p + p {
   margin-top: 18px;
 }
-.facts {
+
+/* Experience: collapsible details */
+.exp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 6px 14px 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.exp-toggle:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.exp-toggle svg {
+  transition: transform 0.3s ease;
+}
+.exp-card.is-open .exp-toggle {
+  color: var(--accent);
+  border-color: rgba(62, 224, 245, 0.35);
+}
+.exp-card.is-open .exp-toggle svg {
+  transform: rotate(180deg);
+}
+.exp-details {
   display: grid;
-  gap: 18px;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
 }
-.fact dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--faint);
+.exp-card.is-open .exp-details {
+  grid-template-rows: 1fr;
 }
-.fact dd {
-  margin-top: 2px;
-  font-weight: 500;
+.exp-details-inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.exp-card.is-open .exp-details-inner {
+  opacity: 1;
+}
+.exp-details-inner > :first-child {
+  margin-top: 16px;
+}
+.exp-details[aria-hidden='true'] .exp-details-inner {
+  visibility: hidden;
+}
+.exp-card.is-open .exp-details-inner {
+  visibility: visible;
 }
 
 /* Timeline (experience + education) */
@@ -846,6 +917,12 @@ textarea {
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .view-switch span {
+    display: none;
+  }
+}
+
 @media (max-width: 1060px) {
   .nav a {
     padding: 8px 9px;
@@ -889,7 +966,6 @@ textarea {
   }
 
   .hero-grid,
-  .about-grid,
   .contact-grid {
     grid-template-columns: 1fr;
   }
