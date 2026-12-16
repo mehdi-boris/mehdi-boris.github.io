@@ -1,28 +1,43 @@
-import Header from "./components/Header";
-import About from "./sections/About";
-import NavProvider from './context/NavContext'
-import Experiences from "./sections/Experiences";
-import Education from "./sections/Education";
-import Awards from "./sections/Awards";
-import ComputerSkills from "./sections/ComputerSkills";
-import Hobbies from "./sections/Hobbies";
-import Contact from "./sections/Contact";
-import './app.css'
+import { LangProvider, useLang } from './i18n';
+import { footer, hero } from './content';
+import Header from './components/Header';
+import Hero from './sections/Hero';
+import About from './sections/About';
+import Experience from './sections/Experience';
+import Projects from './sections/Projects';
+import Education from './sections/Education';
+import Skills from './sections/Skills';
+import Interests from './sections/Interests';
+import Contact from './sections/Contact';
+
+const Footer = () => {
+  const { t } = useLang();
+  return (
+    <footer className="footer">
+      <div className="container">
+        © {new Date().getFullYear()} {hero.name}. {t(footer.rights)}
+      </div>
+    </footer>
+  );
+};
 
 function App() {
   return (
-    <div>
-      <NavProvider>
-        <Header />
+    <LangProvider>
+      <div className="bg-glow" aria-hidden="true" />
+      <Header />
+      <main>
+        <Hero />
         <About />
-        <Experiences />
+        <Experience />
+        <Projects />
         <Education />
-        <ComputerSkills />
-        <Awards />
-        <Hobbies />
+        <Skills />
+        <Interests />
         <Contact />
-      </NavProvider>
-    </div>
+      </main>
+      <Footer />
+    </LangProvider>
   );
 }
 

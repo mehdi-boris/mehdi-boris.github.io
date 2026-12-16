@@ -1,73 +1,84 @@
-import { useNav } from "../hooks/useNav"
-import '../styles/IndexSimpleSection.css'
-import '../styles/Form.css'
-import '../styles/Button.css'
-import { AiOutlineLinkedin } from "react-icons/ai";
-import { useForm } from "react-hook-form"
-import emailjs from "@emailjs/browser"
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import emailjs from '@emailjs/browser';
+import { AiOutlineLinkedin } from 'react-icons/ai';
+import { HiOutlineDocumentText } from 'react-icons/hi';
+import { useLang } from '../i18n';
+import { contact, LINKEDIN_URL, RESUME_URL } from '../content';
+import Section from '../components/Section';
+import Reveal from '../components/Reveal';
 
 const Contact = () => {
-  const { register, handleSubmit, formState: { errors } } = useForm();
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const contactRef = useNav("Contact");
+  const { t } = useLang();
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
 
-  useEffect(() => {
-    if (isSubmitted) {
+  const onSubmit = async (data) => {
+    setStatus('sending');
+    try {
+      await emailjs.send(
+        'service_7swkjpl',
+        'template_bdatl6n',
+        { name: data.name, email: data.email, subject: data.subject, message: data.message },
+        '2c4hYCj7GjQKacNkv'
+      );
+      setStatus('sent');
+      reset();
+    } catch (e) {
+      setStatus('error');
     }
-  }, [isSubmitted]);
-
-  const onSubmit = (data) => {
-    emailjs.send(
-      'service_7swkjpl',
-      'template_bdatl6n',
-      {
-        name: data.name,
-        email: data.email,
-        subject: data.subject,
-        message: data.message
-      },
-      '2c4hYCj7GjQKacNkv'
-    )
-    setIsSubmitted(true);
   };
 
-  return (
-    <section ref={contactRef} id="contactSection" className="simple-section">
-      <h2 className="title">Stay in touch</h2>
-      <div className='contact'>
-        <div className='container'>
-          <div className="basic">
-            <span className='line'></span>
-            <p className="text-white">I'm open to exploring and implementing fresh ideas and projects.</p>
-            <p className="text-white">Let's talk and find a fit.</p>
-            <div style={{ margin: '20px' }}>
-              <a href="https://www.linkedin.com/in/mehdi-boris-bouhali-b71a58159/" target="_blank" rel="noopener noreferrer">
-                <AiOutlineLinkedin size={42} style={{ color: '#00ffffff' }} />
-              </a>
-            </div>
-          </div>
-          <form className='col-2' onSubmit={handleSubmit(onSubmit)}>
-            <input {...register("name", { required: true })} type="text" placeholder="Name" />
-            {errors.name && <p className="text-missing">Name is required</p>}
-            <input {...register("email", { required: true })} type="email" placeholder="Email" />
-            {errors.email && <p className="text-missing">Email is required</p>}
-            <input {...register("subject", { required: true })} placeholder="Subject" />
-            {errors.subject && <p className="text-missing">Subject is required</p>}
-            <textarea {...register("message", { required: true })} rows={3} placeholder="Message" />
-            {errors.message && <p className="text-missing">Message is required</p>}
-            <button className='button-resume'>Send</button>
-            {isSubmitted && (
-            <div>
-              <p className="text-green" style={{ fontWeight: 'bold' }}>Thank you for submitting the form!</p>
-            </div>
-          )}
-          </form>
-        </div>
-      </div>
-      <p className="text-white" style={{ fontSize: '12px' }}>Copyright 2024. All rights reserved by Mehdi-Boris Bouhali.</p>
-    </section>
+  const field = (name, props = {}) => (
+    <label className={`field${errors[name] ? ' has-error' : ''}`}>
+      <span>
+        {t(contact.fields[name])}
+        {errors[name] && <em>{t(contact.required)}</em>}
+      </span>
+      {name === 'message' ? (
+        <textarea rows={5} {...register(name, { required: true })} {...props} />
+      ) : (
+        <input {...register(name, { required: true })} {...props} />
+      )}
+    </label>
   );
-}
+
+  return (
+    <Section id="contact" kicker={contact.kicker} title={contact.title}>
+      <div className="contact-grid">
+        <Reveal className="contact-intro">
+          <p>{t(contact.intro)}</p>
+          <div className="contact-links">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              <AiOutlineLinkedin size={22} /> {t(contact.linkedin)}
+            </a>
+            <a href={RESUME_URL} download>
+              <HiOutlineDocumentText size={22} /> {t(contact.cv)}
+            </a>
+          </div>
+        </Reveal>
+
+        <Reveal as="form" className="card contact-form" delay={120} onSubmit={handleSubmit(onSubmit)} noValidate>
+          <div className="field-row">
+            {field('name', { type: 'text', autoComplete: 'name' })}
+            {field('email', { type: 'email', autoComplete: 'email' })}
+          </div>
+          {field('subject', { type: 'text' })}
+          {field('message')}
+          <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
+            {status === 'sending' ? t(contact.sending) : t(contact.send)}
+          </button>
+          {status === 'sent' && <p className="form-status ok">{t(contact.sent)}</p>}
+          {status === 'error' && <p className="form-status err">{t(contact.error)}</p>}
+        </Reveal>
+      </div>
+    </Section>
+  );
+};
 
 export default Contact;
