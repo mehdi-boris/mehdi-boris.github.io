@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Fades its content in the first time it scrolls into view.
-const Reveal = ({ as: Tag = 'div', className = '', delay = 0, children, ...rest }) => {
+const Reveal = ({ as: Tag = 'div', className = '', delay = 0, style, children, ...rest }) => {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -28,7 +28,7 @@ const Reveal = ({ as: Tag = 'div', className = '', delay = 0, children, ...rest 
     <Tag
       ref={ref}
       className={`reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay ? { ...style, transitionDelay: `${delay}ms` } : style}
       {...rest}
     >
       {children}

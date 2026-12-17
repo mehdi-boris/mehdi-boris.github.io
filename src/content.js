@@ -13,7 +13,7 @@ export const nav = [
 ];
 
 export const hero = {
-  hello: { en: "Hi, I'm", fr: 'Bonjour, je suis' },
+  hello: { en: "Hi, I'm", fr: 'Salut, je suis' },
   name: 'Boris Bouhali',
   roles: {
     en: ['Life Actuary', 'Data & Quantitative Analyst', 'Python & Spark developer', 'Lifelong learner'],
@@ -127,12 +127,21 @@ export const education = {
       },
     },
     {
+      degree: { en: 'Exchange student', fr: "Semestre d'échange" },
+      school: { en: 'University of Toronto, Canada', fr: 'Université de Toronto, Canada' },
+      date: { en: 'Jan – May 2016', fr: 'janv. – mai 2016' },
+      note: {
+        en: 'Research in string theory and quantum field theory.',
+        fr: 'Recherche en théorie des cordes et en théorie quantique des champs.',
+      },
+    },
+    {
       degree: { en: 'M.Sc. Theoretical Physics', fr: 'Master en physique théorique' },
       school: { en: 'University of Geneva', fr: 'Université de Genève' },
       date: '2014 – 2016',
       note: {
-        en: 'Thesis on the rotation of gravitational waves by intervening mass distributions. Exchange semester at the University of Toronto (string & quantum field theory).',
-        fr: "Mémoire sur la rotation des ondes gravitationnelles par une distribution de masse. Semestre d'échange à l'Université de Toronto (théorie des cordes et théorie quantique des champs).",
+        en: 'Thesis on the rotation of gravitational waves by intervening mass distributions.',
+        fr: 'Mémoire sur la rotation des ondes gravitationnelles par une distribution de masse.',
       },
     },
     {
@@ -165,8 +174,23 @@ export const skills = {
   replay: { en: 'New collision', fr: 'Nouvelle collision' },
   groups: [
     {
-      name: { en: 'Data & engineering', fr: 'Données & ingénierie' },
-      items: ['Python', 'pandas', 'Spark', 'Azure Databricks', 'SQL', 'Git', 'pytest', 'Java'],
+      name: { en: 'Computing', fr: 'Informatique' },
+      items: [
+        'Python',
+        'pandas',
+        'Spark',
+        'Azure Databricks',
+        'SQL',
+        'Git',
+        'pytest',
+        'Java',
+        'C++',
+        'VBA',
+        'Excel',
+        'React',
+        'React Native',
+        'LaTeX',
+      ],
     },
     {
       name: { en: 'Analytics & modelling', fr: 'Analyse & modélisation' },
@@ -186,29 +210,68 @@ export const skills = {
         { en: 'Technical specifications', fr: 'Spécifications techniques' },
       ],
     },
-    {
-      name: { en: 'Also', fr: 'Aussi' },
-      items: ['Excel', 'VBA', 'LaTeX', 'React', 'React Native', 'C++'],
-    },
   ],
   awardsTitle: { en: 'Certifications & awards', fr: 'Certifications & distinctions' },
+  awardsCaption: { en: 'My own elements, in their place on the table.', fr: 'Mes propres éléments, à leur place dans le tableau.' },
+  // Families set the colour; "cell" places each element in the periodic-table outline.
+  families: {
+    cert: { en: 'Certification', fr: 'Certification' },
+    course: { en: 'Course', fr: 'Formation' },
+    award: { en: 'Award', fr: 'Distinction' },
+  },
   awards: [
     {
-      icon: 'cert',
+      family: 'cert',
+      symbol: 'Az',
+      title: 'Microsoft Certified: Azure Fundamentals',
+      org: 'Microsoft',
+      date: '2024',
+      cell: { row: 3, col: 13 },
+    },
+    {
+      family: 'cert',
+      symbol: 'Rp',
+      title: { en: 'Radiation protection certificate', fr: 'Certificat de radioprotection' },
+      org: { en: 'CHUV, Lausanne University Hospital', fr: 'CHUV, Centre hospitalier universitaire vaudois' },
+      date: '2014',
+      cell: { row: 6, col: 15 },
+    },
+    {
+      family: 'course',
+      symbol: 'Ml',
       title: 'Machine Learning Specialization',
       org: 'Stanford / DeepLearning.AI',
       date: '2024',
+      cell: { row: 4, col: 6 },
     },
     {
-      icon: 'trophy',
+      family: 'course',
+      symbol: 'Py',
+      title: { en: 'Advanced Python', fr: 'Python avancé' },
+      org: 'Digicomp',
+      cell: { row: 4, col: 16 },
+    },
+    {
+      family: 'course',
+      symbol: 'Ja',
+      title: { en: 'Java, standard course', fr: 'Java, formation standard' },
+      org: 'Digicomp',
+      cell: { row: 5, col: 3 },
+    },
+    {
+      family: 'course',
+      symbol: 'Sq',
+      title: { en: 'SQL, standard course', fr: 'SQL, formation standard' },
+      org: 'Digicomp',
+      cell: { row: 5, col: 10 },
+    },
+    {
+      family: 'award',
+      symbol: 'Bg',
       title: { en: 'First place, Business Game', fr: '1re place, Business Game' },
       org: 'SICPA',
       date: '2018',
-    },
-    {
-      icon: 'radiation',
-      title: { en: 'Radiation protection certificate', fr: 'Certificat de radioprotection' },
-      org: { en: 'CHUV, Lausanne University Hospital', fr: 'CHUV, Centre hospitalier universitaire vaudois' },
+      cell: { row: 6, col: 8 },
     },
   ],
 };

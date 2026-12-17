@@ -8,8 +8,8 @@ import Reveal from '../components/Reveal';
 // Experience, then education, each told as a space trajectory read from top to bottom (most recent first).
 // A small rocket follows the reader's scroll along each trajectory.
 
-const sizes = [24, 19, 17, 15]; // planet radius, most recent first
-const sway = [0, -12, 10, -8]; // horizontal offset of each planet, so the path winds
+const sizes = [24, 19, 17, 15, 14]; // planet radius, most recent first
+const sway = [0, -12, 10, -8, 12]; // horizontal offset of each planet, so the path winds
 
 // One job or degree: title and dates always visible, details on click.
 const Leg = ({ kind, item }) => {
@@ -18,7 +18,7 @@ const Leg = ({ kind, item }) => {
   const isExp = kind === 'exp';
   const title = t(isExp ? item.role : item.degree);
   const org = isExp ? `${t(item.org)} · ${t(item.place)}` : t(item.school);
-  const date = isExp ? t(item.date) : item.date;
+  const date = t(item.date);
   const id = `leg-${kind}-${title.replace(/\W+/g, '-').toLowerCase()}`;
 
   return (
