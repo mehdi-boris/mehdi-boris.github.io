@@ -28,6 +28,14 @@ export const lab = {
     fr: 'Ouvrez le Curio Lab, une carte interactive des idées qui relient mes disciplines.',
   },
   teaserCta: { en: 'Enter the Lab', fr: 'Entrer dans le Lab' },
+  teaserProjects: {
+    en: 'You will also find my projects there: Curio Snack, a two-minute daily science app, my home-made electronics and the modelling tool born from my master thesis.',
+    fr: 'Vous y trouverez aussi mes projets : Curio Snack, une app de science en deux minutes par jour, mes circuits électroniques faits maison et l\u2019outil de modélisation né de mon mémoire.',
+  },
+  projectsKicker: { en: 'What I built with it', fr: "Ce que j'en ai fait" },
+  projectsTitle: { en: 'Projects', fr: 'Projets' },
+  projectsLabel: { en: 'Related projects', fr: 'Projets liés' },
+  projectDisciplines: { en: 'Draws on', fr: 'Fait appel à' },
 };
 
 export const disciplines = [
@@ -254,5 +262,46 @@ export const concepts = [
       fr: ['Curio Snack : leçons de science de deux minutes et YouTube Shorts', 'Répétiteur et assistant d’enseignement', "Documentation Spark et Databricks pour mon équipe", 'Rendre la répartition des coûts transparente pour la direction'],
     },
     link: { label: 'Curio Snack · YouTube', url: 'https://www.youtube.com/@CurioSnackOfficial' },
+  },
+];
+
+// Projects: what I built with these ideas. "disciplines" links each project to the big nodes of the map.
+export const projects = [
+  {
+    id: 'curio-snack',
+    name: 'Curio Snack',
+    type: { en: 'Mobile app & YouTube channel', fr: 'Application mobile & chaîne YouTube' },
+    description: {
+      en: 'A gamified micro-learning app: each day, a two-minute "snack" of science with three short cards, a quiz and a fun fact. 100 snacks across 8 themes, streaks, badges and spaced repetition. It comes with a YouTube Shorts channel that takes each topic further.',
+      fr: "Une application de micro-apprentissage gamifiée : chaque jour, un « snack » de science de deux minutes avec trois cartes courtes, un quiz et un fun fact. 100 snacks dans 8 univers, séries, badges et révision espacée. Elle est accompagnée d'une chaîne YouTube Shorts qui approfondit chaque sujet.",
+    },
+    tags: ['React Native', 'Expo', 'Firebase', { en: 'Video production', fr: 'Production vidéo' }],
+    links: [{ label: 'YouTube', url: 'https://www.youtube.com/@CurioSnackOfficial' }],
+    disciplines: ['sharing', 'code', 'physics'],
+    accent: 'amber',
+  },
+  {
+    id: 'electronics',
+    name: { en: 'Electronics & making', fr: 'Électronique & making' },
+    type: { en: 'Hardware', fr: 'Matériel' },
+    description: {
+      en: 'I design printed circuit boards and build DIY sensors, such as a humidity detector, going from schematic to soldered prototype.',
+      fr: "Je conçois des circuits imprimés et je fabrique des capteurs maison, comme un détecteur d'humidité, du schéma jusqu'au prototype soudé.",
+    },
+    tags: [{ en: 'PCB design', fr: 'Conception de PCB' }, { en: 'Sensors', fr: 'Capteurs' }, 'DIY'],
+    disciplines: ['electronics', 'physics', 'code'],
+    accent: 'green',
+  },
+  {
+    id: 'life-model',
+    name: { en: 'Life insurance modelling tool', fr: "Outil de modélisation d'assurance vie" },
+    type: { en: 'Master thesis, HEC Lausanne', fr: 'Mémoire de master, HEC Lausanne' },
+    description: {
+      en: 'A Python tool built on a generalised life insurance model, the starting point for the production models I develop today.',
+      fr: "Un outil Python fondé sur un modèle généralisé d'assurance vie, point de départ des modèles que je développe aujourd'hui en production.",
+    },
+    tags: ['Python', { en: 'Actuarial science', fr: 'Actuariat' }],
+    disciplines: ['actuarial', 'code', 'math'],
+    accent: 'violet',
   },
 ];

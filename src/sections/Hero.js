@@ -45,9 +45,6 @@ const Hero = () => {
           </ul>
         </Reveal>
       </div>
-      <a href="#about" className="scroll-hint" aria-label="Scroll">
-        <span />
-      </a>
     </section>
   );
 };

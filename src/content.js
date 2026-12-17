@@ -8,7 +8,6 @@ export const nav = [
   { id: 'about', label: { en: 'About', fr: 'Profil' } },
   { id: 'journey', label: { en: 'Experience', fr: 'Parcours' } },
   { id: 'skills', label: { en: 'Skills', fr: 'Compétences' } },
-  { id: 'projects', label: { en: 'Projects', fr: 'Projets' } },
   { id: 'interests', label: { en: 'Interests', fr: 'Intérêts' } },
   { id: 'contact', label: { en: 'Contact', fr: 'Contact' } },
 ];
@@ -114,52 +113,6 @@ export const experience = {
   ],
 };
 
-export const projects = {
-  title: { en: 'Projects', fr: 'Projets' },
-  kicker: { en: 'What I build in my spare time', fr: 'Ce que je construis à côté' },
-  items: [
-    {
-      name: 'Curio Snack',
-      type: { en: 'Mobile app & YouTube channel', fr: 'Application mobile & chaîne YouTube' },
-      description: {
-        en: 'A gamified micro-learning app: each day, a two-minute "snack" of science with three short cards, a quiz and a fun fact. 100 snacks across 8 themes, streaks, badges and spaced repetition. It comes with a YouTube Shorts channel that takes each topic further.',
-        fr: "Une application de micro-apprentissage gamifiée : chaque jour, un « snack » de science de deux minutes avec trois cartes courtes, un quiz et un fun fact. 100 snacks dans 8 univers, séries, badges et révision espacée. Elle est accompagnée d'une chaîne YouTube Shorts qui approfondit chaque sujet.",
-      },
-      tags: ['React Native', 'Expo', 'Firebase', { en: 'Video production', fr: 'Production vidéo' }],
-      links: [{ label: 'YouTube', url: 'https://www.youtube.com/@CurioSnackOfficial' }],
-      accent: 'amber',
-    },
-    {
-      type: { en: 'Hardware', fr: 'Matériel' },
-      description: {
-        en: 'I design printed circuit boards and build DIY sensors, such as a humidity detector, going from schematic to soldered prototype.',
-        fr: "Je conçois des circuits imprimés et je fabrique des capteurs maison, comme un détecteur d'humidité, du schéma jusqu'au prototype soudé.",
-      },
-      tags: [{ en: 'PCB design', fr: 'Conception de PCB' }, { en: 'Sensors', fr: 'Capteurs' }, 'DIY'],
-      accent: 'green',
-    },
-    {
-      name: { en: 'Life insurance modelling tool', fr: "Outil de modélisation d'assurance vie" },
-      type: { en: 'Master thesis, HEC Lausanne', fr: 'Mémoire de master, HEC Lausanne' },
-      description: {
-        en: 'A Python tool built on a generalised life insurance model, the starting point for the production models I develop today.',
-        fr: "Un outil Python fondé sur un modèle généralisé d'assurance vie, point de départ des modèles que je développe aujourd'hui en production.",
-      },
-      tags: ['Python', { en: 'Actuarial science', fr: 'Actuariat' }],
-      accent: 'violet',
-    },
-    {
-      type: { en: 'Web', fr: 'Web' },
-      description: {
-        en: 'My online CV, built with React: bilingual, responsive, with a contact form.',
-        fr: 'Mon CV en ligne, construit avec React : bilingue, responsive, avec un formulaire de contact.',
-      },
-      tags: ['React', 'CSS', 'EmailJS'],
-      accent: 'cyan',
-    },
-  ],
-};
-
 export const education = {
   title: { en: 'Education', fr: 'Formation' },
   kicker: { en: 'From physics to actuarial science', fr: "De la physique à l'actuariat" },
@@ -209,9 +162,11 @@ export const skills = {
   kicker: { en: 'What I work with', fr: 'Mes outils' },
   groups: [
     {
+      name: { en: 'Data & engineering', fr: 'Données & ingénierie' },
       items: ['Python', 'pandas', 'Spark', 'Azure Databricks', 'SQL', 'Git', 'pytest', 'Java'],
     },
     {
+      name: { en: 'Analytics & modelling', fr: 'Analyse & modélisation' },
       items: [
         { en: 'Actuarial modelling', fr: 'Modélisation actuarielle' },
         'Machine learning',
@@ -221,6 +176,7 @@ export const skills = {
       ],
     },
     {
+      name: { en: 'Business', fr: 'Métier' },
       items: [
         { en: 'Stakeholder reporting', fr: 'Reporting aux décideurs' },
         { en: 'Project management', fr: 'Gestion de projet' },
@@ -228,6 +184,7 @@ export const skills = {
       ],
     },
     {
+      name: { en: 'Also', fr: 'Aussi' },
       items: ['Excel', 'VBA', 'LaTeX', 'React', 'React Native', 'C++'],
     },
   ],
@@ -273,6 +230,7 @@ export const interests = {
     },
     {
       id: 'science',
+      name: { en: 'Science', fr: 'Science' },
       motto: { en: 'Question. Experiment. Understand.', fr: 'Questionner. Expérimenter. Comprendre.' },
       quote: {
         en: 'Exploring the mechanisms that govern our universe and understanding the phenomena around us.',
@@ -281,6 +239,7 @@ export const interests = {
     },
     {
       id: 'learning',
+      name: { en: 'Learning', fr: 'Apprendre' },
       motto: { en: 'Stay curious. Keep growing.', fr: 'Rester curieux. Continuer à grandir.' },
       quote: {
         en: 'Learning continuously, going deeper and sharing what I discover.',
@@ -293,6 +252,7 @@ export const interests = {
     },
     {
       id: 'travel',
+      name: { en: 'Travel', fr: 'Voyages' },
       motto: { en: 'Discover. Experience. Connect.', fr: 'Découvrir. Vivre. Relier.' },
       quote: {
         en: 'Discovering new cultures, exploring unknown places and broadening my view of the world.',
@@ -301,6 +261,7 @@ export const interests = {
     },
     {
       id: 'history',
+      name: { en: 'History', fr: 'Histoire' },
       motto: { en: 'Remember. Analyse. Learn.', fr: 'Se souvenir. Analyser. Apprendre.' },
       quote: {
         en: 'Understanding the past to better read the present.',

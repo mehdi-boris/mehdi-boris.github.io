@@ -395,33 +395,6 @@ textarea {
   display: block;
   margin-top: 4px;
 }
-.scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 38px;
-  border: 2px solid var(--border-strong);
-  border-radius: 14px;
-}
-.scroll-hint span {
-  position: absolute;
-  left: 50%;
-  top: 7px;
-  width: 4px;
-  height: 8px;
-  margin-left: -2px;
-  border-radius: 2px;
-  background: var(--accent);
-  animation: scroll-dot 1.8s ease-in-out infinite;
-}
-@keyframes scroll-dot {
-  0% { opacity: 0; transform: translateY(0); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(12px); }
-}
-
 /* ---------- Sections ---------- */
 .section {
   padding: 96px 0;
@@ -1411,9 +1384,6 @@ textarea {
   .hero-cta,
   .hero-location {
     justify-content: center;
-  }
-  .scroll-hint {
-    display: none;
   }
   .projects-grid,
   .skills-grid,

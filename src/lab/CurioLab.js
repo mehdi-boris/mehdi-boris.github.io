@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TbAtom, TbMathFunction, TbChartDots, TbShieldCheck, TbCode, TbCpu, TbBulb, TbArrowsShuffle } from 'react-icons/tb';
-import { HiArrowUpRight } from 'react-icons/hi2';
+import { HiArrowUpRight, HiArrowDown } from 'react-icons/hi2';
 import { useLang } from '../i18n';
-import { lab, disciplines, concepts } from './labContent';
+import { lab, disciplines, concepts, projects } from './labContent';
 import { computeLayout } from './layout';
 import Reveal from '../components/Reveal';
 import './lab.css';
@@ -21,6 +21,17 @@ const discById = Object.fromEntries(disciplines.map((d) => [d.id, d]));
 const conceptById = Object.fromEntries(concepts.map((c) => [c.id, c]));
 
 const isConcept = (id) => Boolean(conceptById[id]);
+
+// Scroll to a project card and make it glow for a moment.
+const showProject = (id) => {
+  const anchor = document.getElementById(`lab-project-${id}`);
+  if (!anchor) return;
+  const el = anchor.closest('.project') || anchor;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('is-flash');
+  void el.offsetWidth; // restart the animation
+  el.classList.add('is-flash');
+};
 
 // Ids lit up when a node is focused: the node itself and its direct neighbours.
 const neighbours = (id) => {
@@ -227,6 +238,13 @@ const CurioLab = () => {
           </aside>
         </div>
 
+        <LabProjects
+          onSelect={(id) => {
+            setSelected(id);
+            wrapRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }}
+        />
+
         <Reveal as="blockquote" className="lab-quote">
           “{t(lab.quote)}”
         </Reveal>
@@ -274,6 +292,7 @@ const Panel = ({ selected, onSelect, onSurprise }) => {
   if (!isConcept(selected)) {
     const d = discById[selected];
     const related = concepts.filter((c) => c.links.includes(d.id));
+    const builds = projects.filter((p) => p.disciplines.includes(d.id));
     return (
       <div className="lab-panel-inner" key={d.id} style={{ '--c': d.color }}>
         <p className="lab-panel-kicker colored">{t(d.tagline)}</p>
@@ -289,6 +308,20 @@ const Panel = ({ selected, onSelect, onSurprise }) => {
             </li>
           ))}
         </ul>
+        {builds.length > 0 && (
+          <>
+            <p className="lab-panel-sub">{t(lab.projectsLabel)}</p>
+            <ul className="lab-chips">
+              {builds.map((p) => (
+                <li key={p.id}>
+                  <button type="button" className="project-chip" onClick={() => showProject(p.id)}>
+                    {t(p.name)} <HiArrowDown size={13} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         {actions}
       </div>
     );
@@ -323,6 +356,53 @@ const Panel = ({ selected, onSelect, onSurprise }) => {
         </a>
       )}
       {actions}
+    </div>
+  );
+};
+
+// The projects: cards under the map, each linked to the disciplines it draws on.
+const LabProjects = ({ onSelect }) => {
+  const { t } = useLang();
+  return (
+    <div className="lab-projects">
+      <Reveal className="lab-projects-head">
+        <p className="kicker">{t(lab.projectsKicker)}</p>
+        <h2 className="lab-projects-title">{t(lab.projectsTitle)}</h2>
+      </Reveal>
+      <div className="projects-grid">
+        {projects.map((p, i) => (
+          <Reveal key={p.id} className={`card project accent-${p.accent}`} delay={(i % 3) * 90}>
+            <div id={`lab-project-${p.id}`} className="project-anchor" />
+            <p className="project-type">{t(p.type)}</p>
+            <h3>{t(p.name)}</h3>
+            <p className="project-desc">{t(p.description)}</p>
+            <ul className="tags">
+              {p.tags.map((tag) => (
+                <li key={t(tag)}>{t(tag)}</li>
+              ))}
+            </ul>
+            <p className="lab-panel-sub">{t(lab.projectDisciplines)}</p>
+            <ul className="lab-chips">
+              {p.disciplines.map((id) => (
+                <li key={id}>
+                  <button type="button" className="disc-chip" style={{ '--c': discById[id].color }} onClick={() => onSelect(id)}>
+                    <span className="dot" /> {t(discById[id].name)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {p.links && (
+              <div className="project-links">
+                {p.links.map((l) => (
+                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
+                    {l.label} <HiArrowUpRight size={14} />
+                  </a>
+                ))}
+              </div>
+            )}
+          </Reveal>
+        ))}
+      </div>
     </div>
   );
 };

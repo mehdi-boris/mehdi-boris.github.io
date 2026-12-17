@@ -11,6 +11,7 @@ const LabTeaser = () => {
         <div>
           <h3>{t(lab.teaserTitle)}</h3>
           <p>{t(lab.teaserBody)}</p>
+          <p className="lab-teaser-projects">{t(lab.teaserProjects)}</p>
         </div>
         <a className="btn btn-primary" href="#/lab">
           <TbFlask size={18} /> {t(lab.teaserCta)}

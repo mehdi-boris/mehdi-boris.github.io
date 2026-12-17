@@ -5,7 +5,6 @@ import Header from './components/Header';
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Journey from './sections/Journey';
-import Projects from './sections/Projects';
 import LabTeaser from './sections/LabTeaser';
 import Skills from './sections/Skills';
 import Interests from './sections/Interests';
@@ -55,7 +54,6 @@ function App() {
             <LabTeaser />
             <Journey />
             <Skills />
-            <Projects />
             <Interests />
             <Contact />
           </>
