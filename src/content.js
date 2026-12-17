@@ -251,43 +251,76 @@ export const skills = {
   ],
 };
 
+// "Beyond the ordinary": five worlds, laid out as an asymmetric (bento) grid.
+// Each card has its own animation (see components/art and sections/Interests.js).
 export const interests = {
-  title: { en: 'Interests', fr: "Centres d'intérêt" },
-  kicker: { en: 'Beyond work', fr: 'En dehors du travail' },
+  kicker: { en: 'Beyond the ordinary', fr: "Au-delà de l'ordinaire" },
+  title: {
+    en: 'Train the body. Explore the world. Understand the universe.',
+    fr: "Entraîner le corps. Explorer le monde. Comprendre l'univers.",
+  },
   items: [
     {
-      title: { en: 'Science', fr: 'Sciences' },
-      image: '/images/einstein.png',
-      body: {
-        en: 'Physics and mathematics have fascinated me for as long as I can remember. Today I share that curiosity through Curio Snack.',
-        fr: "La physique et les mathématiques me fascinent depuis toujours. Aujourd'hui, je partage cette curiosité avec Curio Snack.",
+      id: 'calisthenics',
+      name: 'Calisthenics',
+      motto: { en: 'Discipline. Strength. Consistency.', fr: 'Discipline. Force. Constance.' },
+      quote: {
+        en: 'Pushing my limits, building strength and progressing through discipline.',
+        fr: 'Repousser mes limites, développer ma force et progresser grâce à la discipline.',
       },
     },
     {
-      title: { en: 'Sport', fr: 'Sport' },
-      image: '/images/sport.jpg',
-      body: {
-        en: 'Calisthenics, boxing and football: pushing physical limits is also training for the mind.',
-        fr: "Calisthenics, boxe et football : repousser ses limites physiques, c'est aussi entraîner son mental.",
+      id: 'science',
+      name: { en: 'Science', fr: 'Science' },
+      motto: { en: 'Question. Experiment. Understand.', fr: 'Questionner. Expérimenter. Comprendre.' },
+      quote: {
+        en: 'Exploring the mechanisms that govern our universe and understanding the phenomena around us.',
+        fr: "Explorer les mécanismes qui gouvernent notre univers et comprendre les phénomènes qui nous entourent.",
       },
     },
     {
-      title: { en: 'Travel', fr: 'Voyages' },
-      image: '/images/voyages.jpeg',
-      body: {
-        en: 'From the streets of Tokyo to Capri and Toronto, every trip leaves me eager for the next one.',
-        fr: "Des rues de Tokyo à Capri en passant par Toronto, chaque voyage me donne envie du suivant.",
+      id: 'learning',
+      name: { en: 'Learning', fr: 'Apprendre' },
+      motto: { en: 'Stay curious. Keep growing.', fr: 'Rester curieux. Continuer à grandir.' },
+      quote: {
+        en: 'Learning continuously, going deeper and sharing what I discover.',
+        fr: 'Apprendre continuellement, approfondir mes connaissances et partager ce que je découvre.',
+      },
+      links: [
+        { label: { en: 'Explore the Curio Lab', fr: 'Explorer le Curio Lab' }, url: '#/lab' },
+        { label: 'Curio Snack', url: 'https://www.youtube.com/@CurioSnackOfficial', external: true },
+      ],
+    },
+    {
+      id: 'travel',
+      name: { en: 'Travel', fr: 'Voyages' },
+      motto: { en: 'Discover. Experience. Connect.', fr: 'Découvrir. Vivre. Relier.' },
+      quote: {
+        en: 'Discovering new cultures, exploring unknown places and broadening my view of the world.',
+        fr: 'Découvrir de nouvelles cultures, explorer des endroits inconnus et élargir ma vision du monde.',
       },
     },
     {
-      title: { en: 'History', fr: 'Histoire' },
-      image: '/images/history.jpeg',
-      body: {
-        en: 'Greek mythology and ancient Egypt: the stories that shaped our civilisations.',
-        fr: "La mythologie grecque et l'Égypte ancienne : les récits qui ont façonné nos civilisations.",
+      id: 'history',
+      name: { en: 'History', fr: 'Histoire' },
+      motto: { en: 'Remember. Analyse. Learn.', fr: 'Se souvenir. Analyser. Apprendre.' },
+      quote: {
+        en: 'Understanding the past to better read the present.',
+        fr: 'Comprendre le passé pour mieux interpréter le présent.',
       },
     },
   ],
+  philosophy: {
+    kicker: { en: 'My personal philosophy', fr: 'Ma philosophie' },
+    title: {
+      en: 'A curious mind. A disciplined body. An open world.',
+      fr: 'Un esprit curieux. Un corps discipliné. Un monde ouvert.',
+    },
+    body: {
+      en: 'I believe that growth comes from curiosity, discipline and the willingness to explore what lies beyond what we already know.',
+      fr: "Je crois que l'on grandit grâce à la curiosité, à la discipline et à l'envie d'explorer ce qui se trouve au-delà de ce que l'on sait déjà.",
+    },
+  },
 };
 
 export const contact = {

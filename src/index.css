@@ -782,44 +782,510 @@ textarea {
   line-height: 1.4;
 }
 
-/* Interests */
-.interests-grid {
+/* Interests: "Beyond the ordinary" bento grid */
+.interests-title {
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+}
+.bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-rows: repeat(3, 240px);
+  grid-template-areas:
+    'big big sm sm'
+    'big big mid mid'
+    'tra tra his his';
+  gap: 16px;
 }
-.interest {
-  padding: 0;
+.bento-learning { grid-area: big; }
+.bento-science { grid-area: sm; }
+.bento-calisthenics { grid-area: mid; }
+.bento-travel { grid-area: tra; }
+.bento-history { grid-area: his; }
+
+.bento-card {
+  position: relative;
   overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.7s ease;
 }
-.interest-img {
-  aspect-ratio: 4 / 3;
+.bento-card:hover {
+  border-color: var(--border-strong);
+}
+.bento-card.is-visible:hover {
+  transform: translateY(-4px);
+}
+
+/* Animated cards: the art sits behind the text, with a dark fade at the bottom for legibility */
+.art-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.art-frame.is-paused,
+.art-frame.is-paused * {
+  animation-play-state: paused !important;
+}
+.bento-card:not(.bento-learning)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(12, 14, 19, 0.95) 0%, rgba(12, 14, 19, 0.6) 40%, rgba(12, 14, 19, 0) 75%);
+}
+.art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Card backgrounds */
+.bento-science {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(139, 123, 255, 0.2), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(62, 224, 245, 0.12), transparent 50%),
+    var(--bg-elev);
+}
+.bento-calisthenics {
+  background:
+    radial-gradient(circle at 85% 30%, rgba(244, 114, 182, 0.16), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(62, 224, 245, 0.08), transparent 50%),
+    var(--bg-elev);
+}
+.bento-travel {
+  background:
+    radial-gradient(circle at 85% 40%, rgba(62, 224, 245, 0.16), transparent 55%),
+    var(--bg-elev);
+}
+.bento-history {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.14), transparent 60%),
+    var(--bg-elev);
+}
+
+/* Learning: notes writing themselves */
+.note {
+  position: absolute;
+  white-space: nowrap;
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1;
+  transform: rotate(var(--rot));
+  color: rgba(190, 210, 255, 0.75);
+}
+.note-amber {
+  color: rgba(251, 191, 36, 0.8);
+}
+.note-pink {
+  color: rgba(244, 114, 182, 0.85);
+}
+.doodle {
+  position: absolute;
+  top: 3%;
+  left: 66%;
+  width: 26%;
+  height: 16%;
+  overflow: visible;
+}
+.doodle-path {
+  fill: none;
+  stroke: rgba(244, 114, 182, 0.6);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note {
+    animation: note-write 14s ease-in-out var(--d) infinite both;
+  }
+  .doodle-path {
+    stroke-dasharray: 1;
+    animation: doodle-draw 14s ease-in-out 8s infinite both;
+  }
+}
+@keyframes note-write {
+  0% {
+    clip-path: inset(-20% 100% -20% 0);
+    opacity: 1;
+  }
+  12% {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+  78% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    clip-path: inset(-20% 0 -20% 0);
+    opacity: 0;
+  }
+}
+@keyframes doodle-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  15% {
+    stroke-dashoffset: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Calisthenics: progress rings */
+.art-rings {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 18px 26px 0 0;
+  align-items: flex-start;
+}
+.art-rings svg {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+.ring-track {
+  fill: none;
+  stroke-width: 9;
+  opacity: 0.14;
+}
+.ring-fill {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--end);
+  filter: drop-shadow(0 0 4px currentColor);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring-fill {
+    animation: ring-fill 6s cubic-bezier(0.3, 0.7, 0.3, 1) var(--d) infinite both;
+  }
+}
+@keyframes ring-fill {
+  0% {
+    stroke-dashoffset: var(--c);
+    opacity: 1;
+  }
+  45% {
+    stroke-dashoffset: var(--end);
+  }
+  85% {
+    stroke-dashoffset: var(--end);
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: var(--end);
+    opacity: 0;
+  }
+}
+.ring-legend {
+  order: -1;
+  display: grid;
+  gap: 6px;
+  margin-top: 26px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ring-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: flex-end;
+}
+.ring-legend li::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 8px var(--color);
+}
+
+/* Travel: dotted globe */
+.art-globe canvas {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  width: 250px;
+  height: 250px;
+}
+
+/* History: scrolling timeline */
+.art-timeline {
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
-.interest-img img {
+.tl-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.5), rgba(251, 191, 36, 0.1));
+}
+.tl-track {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  display: flex;
+  width: max-content;
+}
+.tl-track li {
+  position: relative;
+  width: 190px;
+  padding-top: 32px;
+  display: grid;
+  gap: 2px;
+}
+.tl-dot {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid #fbbf24;
+  background: var(--bg-elev);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+}
+.tl-track strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+.tl-track span:last-child {
+  font-size: 0.82rem;
+  color: #c9ced6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tl-track {
+    animation: tl-scroll 36s linear infinite;
+  }
+}
+@keyframes tl-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  filter: grayscale(35%) brightness(0.85);
-  transition: transform 0.5s ease, filter 0.5s ease;
+  z-index: -1;
 }
-.interest:hover .interest-img img {
-  transform: scale(1.06);
-  filter: none;
+.bento-equations {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  z-index: -1;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(214, 222, 255, 0.35);
+  pointer-events: none;
 }
-.interest-body {
-  padding: 18px 20px 22px;
+
+/* Learning card: a notebook page */
+.bento-learning {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(255, 255, 255, 0.05) 31px 32px),
+    linear-gradient(90deg, transparent 46px, rgba(244, 114, 182, 0.25) 46px 47px, transparent 47px),
+    linear-gradient(135deg, rgba(251, 191, 36, 0.08), transparent 60%),
+    var(--bg-elev);
 }
-.interest-body h3 {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
+
+/* Card text */
+.bento-content {
+  position: relative;
+  width: 100%;
+  padding: 24px 26px;
+}
+.bento-num {
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
-.interest-body p {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 0.9rem;
+.bento-learning .bento-num {
+  color: #fbbf24;
+}
+.bento-motto {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.bento-learning .bento-motto {
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+}
+.bento-quote {
+  margin-top: 10px;
+  max-width: 52ch;
+  color: #d2d7df;
+  font-size: 0.95rem;
   line-height: 1.55;
+}
+.bento-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 14px;
+}
+.bento-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+.bento-links a:hover {
+  text-decoration: underline;
+}
+
+/* Hover reveal (only where hovering exists; always visible on touch screens) */
+@media (hover: hover) {
+  .bento-card:not(.bento-learning) .bento-quote {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    transform: translateY(8px);
+    overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.45s ease, margin-top 0.45s ease;
+  }
+  .bento-card:hover .bento-quote,
+  .bento-card:focus-within .bento-quote {
+    max-height: 8em;
+    margin-top: 10px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Philosophy signature */
+.philosophy {
+  margin: 72px auto 0;
+  max-width: 760px;
+  text-align: center;
+}
+.philosophy .kicker {
+  justify-content: center;
+}
+.philosophy .kicker::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+.philosophy-title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  background: linear-gradient(120deg, #fff 30%, var(--accent) 75%, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.philosophy-body {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 340px 260px 240px;
+    grid-template-areas:
+      'big big'
+      'sm mid'
+      'tra his';
+  }
+}
+@media (max-width: 600px) {
+  .bento {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    grid-template-areas:
+      'big'
+      'sm'
+      'mid'
+      'tra'
+      'his';
+  }
+  .bento-card {
+    min-height: 260px;
+  }
+  .bento-learning {
+    min-height: 420px;
+  }
+  .bento-content {
+    padding: 20px;
+  }
+  .note-extra {
+    display: none;
+  }
+  .note {
+    font-size: 1.05rem;
+    white-space: normal;
+    max-width: 72%;
+    line-height: 1.15;
+  }
+  .art-rings {
+    padding: 14px 16px 0 0;
+  }
+  .art-rings svg {
+    width: 96px;
+    height: 96px;
+  }
+  .ring-legend {
+    margin-top: 14px;
+  }
+  .art-globe canvas {
+    width: 220px;
+    height: 220px;
+    right: -20px;
+    top: 0;
+  }
+  .bento-calisthenics,
+  .bento-travel,
+  .bento-history {
+    min-height: 300px;
+  }
+  .philosophy {
+    margin-top: 56px;
+  }
 }
 
 /* Contact */
@@ -927,9 +1393,6 @@ textarea {
   .nav a {
     padding: 8px 9px;
     font-size: 0.85rem;
-  }
-  .interests-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1039,11 +1502,5 @@ textarea {
   }
   .contact-form .btn {
     justify-self: stretch;
-  }
-}
-
-@media (max-width: 440px) {
-  .interests-grid {
-    grid-template-columns: 1fr;
   }
 }
