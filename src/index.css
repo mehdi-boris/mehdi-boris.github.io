@@ -1443,3 +1443,368 @@ textarea {
     justify-self: stretch;
   }
 }
+
+/* ---------- Journey: experience, then education, as space trajectories ---------- */
+.mission {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: 26px 26px 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(62, 224, 245, 0.03) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(62, 224, 245, 0.03) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(ellipse at 10% 10%, rgba(62, 224, 245, 0.1), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(251, 191, 36, 0.08), transparent 50%),
+    #080a10;
+  overflow: hidden;
+}
+/* HUD corner brackets */
+.mission::before,
+.mission::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(62, 224, 245, 0.5);
+  pointer-events: none;
+}
+.mission::before {
+  top: 10px;
+  left: 10px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.mission::after {
+  right: 10px;
+  bottom: 10px;
+  border-left: 0;
+  border-top: 0;
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+.flight {
+  --col: 110px;
+}
+.flight + .flight {
+  padding-top: 26px;
+  border-top: 1px dashed var(--border-strong);
+}
+.flight-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.flight-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor, transparent);
+  opacity: 0.35;
+}
+.flight-title-exp {
+  color: var(--accent);
+}
+.flight-title-edu {
+  color: #fbbf24;
+}
+.future-label {
+  margin: 0 0 4px calc(var(--col) / 2 + 24px);
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(62, 224, 245, 0.75);
+}
+.flight-body {
+  position: relative;
+  padding-top: 18px;
+}
+.flight-edu .flight-body {
+  padding-top: 0;
+}
+.flight-path {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.route {
+  fill: none;
+  stroke: rgba(160, 180, 220, 0.3);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 6;
+}
+.route-future {
+  stroke: rgba(62, 224, 245, 0.4);
+}
+.trail {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 99999;
+  filter: drop-shadow(0 0 4px rgba(62, 224, 245, 0.8));
+}
+.trail-edu {
+  stroke: #fbbf24;
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.8));
+}
+.comet {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 0 99999;
+}
+.comet-0 {
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 3.4;
+  filter: drop-shadow(0 0 6px #fff);
+}
+.comet-1 {
+  stroke: rgba(160, 240, 255, 0.55);
+  stroke-width: 2.6;
+}
+.comet-2 {
+  stroke: rgba(62, 224, 245, 0.25);
+  stroke-width: 2;
+}
+.probe-glow {
+  fill: rgba(255, 255, 255, 0.18);
+  filter: blur(2px);
+}
+.probe-core {
+  fill: #fff;
+  filter: drop-shadow(0 0 5px #fff);
+}
+
+/* The rocket */
+.ship {
+  filter: drop-shadow(0 0 5px rgba(62, 224, 245, 0.7));
+}
+.ship-body {
+  fill: #eef2f8;
+  stroke: #9fb3cc;
+  stroke-width: 0.6;
+}
+.ship-window {
+  fill: #0b1a2a;
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+.ship-fin {
+  fill: #f472b6;
+}
+.ship-nozzle {
+  fill: #6b7280;
+}
+.flame-outer {
+  fill: #f59e0b;
+  filter: drop-shadow(0 0 4px #f59e0b);
+}
+.flame-inner {
+  fill: #fff3c4;
+}
+.ship-flame {
+  transform-origin: -9px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ship-flame {
+    animation: flame 0.18s ease-in-out infinite alternate;
+  }
+}
+@keyframes flame {
+  to {
+    transform: scaleX(0.6);
+    opacity: 0.75;
+  }
+}
+
+/* Stops: a planet and its card */
+.stops {
+  list-style: none;
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+.stop {
+  display: grid;
+  grid-template-columns: var(--col) 1fr;
+  align-items: start;
+}
+.stop-orbit {
+  display: flex;
+  justify-content: center;
+  height: 0;
+  /* The planet sits level with the card's title */
+  transform: translate(var(--x), 34px);
+}
+.phase-planet {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin-top: calc(var(--r) * -1);
+  border-radius: 50%;
+  z-index: 1;
+}
+.planet-edu {
+  background: radial-gradient(circle at 35% 30%, #ffe3a3, #f0a92e 45%, #3a2508 100%);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+}
+.planet-exp {
+  background: radial-gradient(circle at 35% 30%, #c9f8ff, #2fb9d0 45%, #072a33 100%);
+  box-shadow: 0 0 18px rgba(62, 224, 245, 0.25);
+}
+.planet-exp.is-current {
+  box-shadow: 0 0 0 6px rgba(62, 224, 245, 0.12), 0 0 26px rgba(62, 224, 245, 0.45);
+}
+
+/* One job or degree */
+.leg {
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: rgba(12, 15, 22, 0.75);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.leg-edu {
+  border-left-color: #fbbf24;
+}
+.leg:hover,
+.leg.is-open {
+  background: rgba(18, 22, 32, 0.9);
+  border-color: var(--border-strong);
+}
+.leg-exp:hover,
+.leg-exp.is-open {
+  border-left-color: var(--accent);
+}
+.leg-edu:hover,
+.leg-edu.is-open {
+  border-left-color: #fbbf24;
+}
+.leg-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.leg-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.leg-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.leg-org {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.leg-date {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.leg-chevron {
+  flex-shrink: 0;
+  color: var(--faint);
+  transition: transform 0.3s ease, color 0.2s ease;
+}
+.leg-head:hover .leg-chevron {
+  color: var(--accent);
+}
+.leg-edu .leg-head:hover .leg-chevron {
+  color: #fbbf24;
+}
+.leg.is-open .leg-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+.leg-edu.is-open .leg-chevron {
+  color: #fbbf24;
+}
+.leg-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.leg.is-open .leg-details {
+  grid-template-rows: 1fr;
+}
+.leg-details-inner {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+.leg.is-open .leg-details-inner {
+  opacity: 1;
+  visibility: visible;
+  padding-bottom: 16px;
+}
+.leg-details-inner .tags {
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .mission {
+    padding: 22px 12px 24px 0;
+  }
+  .flight {
+    --col: 58px;
+  }
+  .flight-title {
+    margin-left: 16px;
+  }
+  .phase-planet {
+    width: calc(var(--r) * 1.3);
+    height: calc(var(--r) * 1.3);
+    margin-top: calc(var(--r) * -0.65);
+  }
+  .stop-orbit {
+    transform: translate(calc(var(--x) * 0.4), 32px);
+  }
+  .leg-head {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 12px;
+  }
+  .leg-main {
+    flex-basis: calc(100% - 30px);
+  }
+  .leg-date {
+    order: 3;
+    font-size: 0.78rem;
+  }
+  .leg-chevron {
+    order: 2;
+  }
+  .leg-details-inner {
+    padding: 0 12px;
+  }
+  .leg.is-open .leg-details-inner {
+    padding-bottom: 14px;
+  }
+}

@@ -6,10 +6,9 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/mehdi-boris-bouhali-b71
 
 export const nav = [
   { id: 'about', label: { en: 'About', fr: 'Profil' } },
-  { id: 'experience', label: { en: 'Experience', fr: 'Parcours' } },
-  { id: 'projects', label: { en: 'Projects', fr: 'Projets' } },
-  { id: 'education', label: { en: 'Education', fr: 'Formation' } },
+  { id: 'journey', label: { en: 'Experience', fr: 'Parcours' } },
   { id: 'skills', label: { en: 'Skills', fr: 'Compétences' } },
+  { id: 'projects', label: { en: 'Projects', fr: 'Projets' } },
   { id: 'interests', label: { en: 'Interests', fr: 'Intérêts' } },
   { id: 'contact', label: { en: 'Contact', fr: 'Contact' } },
 ];
@@ -131,7 +130,6 @@ export const projects = {
       accent: 'amber',
     },
     {
-      name: { en: 'Electronics & making', fr: 'Électronique & making' },
       type: { en: 'Hardware', fr: 'Matériel' },
       description: {
         en: 'I design printed circuit boards and build DIY sensors, such as a humidity detector, going from schematic to soldered prototype.',
@@ -151,7 +149,6 @@ export const projects = {
       accent: 'violet',
     },
     {
-      name: { en: 'This website', fr: 'Ce site' },
       type: { en: 'Web', fr: 'Web' },
       description: {
         en: 'My online CV, built with React: bilingual, responsive, with a contact form.',
@@ -198,16 +195,23 @@ export const education = {
   ],
 };
 
+// Labels of the journey section (experience, then education, drawn as space trajectories).
+export const journey = {
+  kicker: { en: 'Mission log', fr: 'Journal de mission' },
+  title: { en: 'Experience & education', fr: 'Parcours & formation' },
+  edu: { en: 'Education', fr: 'Formation' },
+  exp: { en: 'Experience', fr: 'Expérience' },
+  future: { en: 'Next destination?', fr: 'Prochaine destination ?' },
+};
+
 export const skills = {
   title: { en: 'Skills', fr: 'Compétences' },
   kicker: { en: 'What I work with', fr: 'Mes outils' },
   groups: [
     {
-      name: { en: 'Data & engineering', fr: 'Données & ingénierie' },
       items: ['Python', 'pandas', 'Spark', 'Azure Databricks', 'SQL', 'Git', 'pytest', 'Java'],
     },
     {
-      name: { en: 'Analytics & modelling', fr: 'Analyse & modélisation' },
       items: [
         { en: 'Actuarial modelling', fr: 'Modélisation actuarielle' },
         'Machine learning',
@@ -217,7 +221,6 @@ export const skills = {
       ],
     },
     {
-      name: { en: 'Business', fr: 'Métier' },
       items: [
         { en: 'Stakeholder reporting', fr: 'Reporting aux décideurs' },
         { en: 'Project management', fr: 'Gestion de projet' },
@@ -225,7 +228,6 @@ export const skills = {
       ],
     },
     {
-      name: { en: 'Also', fr: 'Aussi' },
       items: ['Excel', 'VBA', 'LaTeX', 'React', 'React Native', 'C++'],
     },
   ],
@@ -271,7 +273,6 @@ export const interests = {
     },
     {
       id: 'science',
-      name: { en: 'Science', fr: 'Science' },
       motto: { en: 'Question. Experiment. Understand.', fr: 'Questionner. Expérimenter. Comprendre.' },
       quote: {
         en: 'Exploring the mechanisms that govern our universe and understanding the phenomena around us.',
@@ -280,7 +281,6 @@ export const interests = {
     },
     {
       id: 'learning',
-      name: { en: 'Learning', fr: 'Apprendre' },
       motto: { en: 'Stay curious. Keep growing.', fr: 'Rester curieux. Continuer à grandir.' },
       quote: {
         en: 'Learning continuously, going deeper and sharing what I discover.',
@@ -293,7 +293,6 @@ export const interests = {
     },
     {
       id: 'travel',
-      name: { en: 'Travel', fr: 'Voyages' },
       motto: { en: 'Discover. Experience. Connect.', fr: 'Découvrir. Vivre. Relier.' },
       quote: {
         en: 'Discovering new cultures, exploring unknown places and broadening my view of the world.',
@@ -302,7 +301,6 @@ export const interests = {
     },
     {
       id: 'history',
-      name: { en: 'History', fr: 'Histoire' },
       motto: { en: 'Remember. Analyse. Learn.', fr: 'Se souvenir. Analyser. Apprendre.' },
       quote: {
         en: 'Understanding the past to better read the present.',

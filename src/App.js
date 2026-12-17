@@ -4,10 +4,9 @@ import { footer, hero } from './content';
 import Header from './components/Header';
 import Hero from './sections/Hero';
 import About from './sections/About';
-import Experience from './sections/Experience';
+import Journey from './sections/Journey';
 import Projects from './sections/Projects';
 import LabTeaser from './sections/LabTeaser';
-import Education from './sections/Education';
 import Skills from './sections/Skills';
 import Interests from './sections/Interests';
 import Contact from './sections/Contact';
@@ -54,10 +53,9 @@ function App() {
             <Hero />
             <About />
             <LabTeaser />
-            <Experience />
-            <Projects />
-            <Education />
+            <Journey />
             <Skills />
+            <Projects />
             <Interests />
             <Contact />
           </>
