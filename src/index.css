@@ -872,7 +872,7 @@ textarea {
 /* Learning: notes writing themselves */
 .note {
   position: absolute;
-  white-space: nowrap;
+  max-width: 52%;
   font-family: 'Caveat', 'Segoe Print', cursive;
   font-size: clamp(1.1rem, 2vw, 1.55rem);
   font-weight: 600;
@@ -886,28 +886,9 @@ textarea {
 .note-pink {
   color: rgba(244, 114, 182, 0.85);
 }
-.doodle {
-  position: absolute;
-  top: 3%;
-  left: 66%;
-  width: 26%;
-  height: 16%;
-  overflow: visible;
-}
-.doodle-path {
-  fill: none;
-  stroke: rgba(244, 114, 182, 0.6);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
 @media (prefers-reduced-motion: no-preference) {
   .note {
     animation: note-write 14s ease-in-out var(--d) infinite both;
-  }
-  .doodle-path {
-    stroke-dasharray: 1;
-    animation: doodle-draw 14s ease-in-out 8s infinite both;
   }
 }
 @keyframes note-write {
@@ -927,96 +908,57 @@ textarea {
     opacity: 0;
   }
 }
-@keyframes doodle-draw {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  15% {
-    stroke-dashoffset: 0;
-  }
-  70% {
-    opacity: 1;
-  }
-  85%,
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-
-/* Calisthenics: progress rings */
-.art-rings {
+/* Calisthenics: pull-ups */
+.art-pullup {
   display: flex;
-  align-items: center;
   justify-content: flex-end;
-  gap: 14px;
-  padding: 18px 26px 0 0;
   align-items: flex-start;
+  gap: 10px;
+  padding: 8px 30px 0 0;
 }
-.art-rings svg {
-  width: 120px;
-  height: 120px;
+.art-pullup svg {
+  width: 190px;
+  height: 190px;
   flex-shrink: 0;
+  overflow: visible;
 }
-.ring-track {
-  fill: none;
-  stroke-width: 9;
-  opacity: 0.14;
-}
-.ring-fill {
-  fill: none;
-  stroke-width: 9;
+.pullup-bar {
+  stroke: #e7eaf0;
+  stroke-width: 3;
   stroke-linecap: round;
-  stroke-dashoffset: var(--end);
-  filter: drop-shadow(0 0 4px currentColor);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ring-fill {
-    animation: ring-fill 6s cubic-bezier(0.3, 0.7, 0.3, 1) var(--d) infinite both;
-  }
+.pullup-post {
+  stroke: rgba(231, 234, 240, 0.25);
+  stroke-width: 2;
 }
-@keyframes ring-fill {
-  0% {
-    stroke-dashoffset: var(--c);
-    opacity: 1;
-  }
-  45% {
-    stroke-dashoffset: var(--end);
-  }
-  85% {
-    stroke-dashoffset: var(--end);
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: var(--end);
-    opacity: 0;
-  }
+.pullup-body,
+.pullup-head {
+  fill: none;
+  stroke: #f472b6;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.6));
 }
-.ring-legend {
-  order: -1;
+.pullup-reps {
+  margin-top: 24px;
   display: grid;
-  gap: 6px;
-  margin-top: 26px;
-  font-size: 0.72rem;
+  justify-items: end;
+  line-height: 1;
+}
+.pullup-reps strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  color: #f472b6;
+}
+.pullup-reps span {
+  margin-top: 4px;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-}
-.ring-legend li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  justify-content: flex-end;
-}
-.ring-legend li::after {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color);
-  box-shadow: 0 0 8px var(--color);
 }
 
 /* Travel: dotted globe */
@@ -1262,15 +1204,12 @@ textarea {
     max-width: 72%;
     line-height: 1.15;
   }
-  .art-rings {
-    padding: 14px 16px 0 0;
+  .art-pullup {
+    padding: 10px 14px 0 0;
   }
-  .art-rings svg {
-    width: 96px;
-    height: 96px;
-  }
-  .ring-legend {
-    margin-top: 14px;
+  .art-pullup svg {
+    width: 150px;
+    height: 150px;
   }
   .art-globe canvas {
     width: 220px;

@@ -5,7 +5,7 @@ import { interests } from '../content';
 import Reveal from '../components/Reveal';
 import Particles from '../components/Particles';
 import LearningArt from '../components/art/LearningArt';
-import RingsArt from '../components/art/RingsArt';
+import PullUpArt from '../components/art/PullUpArt';
 import GlobeArt from '../components/art/GlobeArt';
 import TimelineArt from '../components/art/TimelineArt';
 
@@ -27,7 +27,7 @@ const ScienceArt = () => (
 const arts = {
   learning: LearningArt,
   science: ScienceArt,
-  calisthenics: RingsArt,
+  calisthenics: PullUpArt,
   travel: GlobeArt,
   history: TimelineArt,
 };

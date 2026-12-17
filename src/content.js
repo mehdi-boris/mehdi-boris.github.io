@@ -263,10 +263,10 @@ export const interests = {
     {
       id: 'calisthenics',
       name: 'Calisthenics',
-      motto: { en: 'Discipline. Strength. Consistency.', fr: 'Discipline. Force. Constance.' },
+      motto: { en: 'Discipline. Self-control. Consistency.', fr: 'Discipline. Self-control. Constance.' },
       quote: {
-        en: 'Pushing my limits, building strength and progressing through discipline.',
-        fr: 'Repousser mes limites, développer ma force et progresser grâce à la discipline.',
+        en: 'Pushing my limits and progressing.',
+        fr: 'Repousser mes limites et progresser.',
       },
     },
     {
