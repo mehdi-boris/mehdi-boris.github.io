@@ -160,6 +160,9 @@ export const journey = {
 export const skills = {
   title: { en: 'Skills', fr: 'Compétences' },
   kicker: { en: 'What I work with', fr: 'Mes outils' },
+  readout: { en: 'Track', fr: 'Trace' },
+  hint: { en: 'Hover or tap a track or a skill', fr: 'Survolez ou touchez une trace ou une compétence' },
+  replay: { en: 'New collision', fr: 'Nouvelle collision' },
   groups: [
     {
       name: { en: 'Data & engineering', fr: 'Données & ingénierie' },

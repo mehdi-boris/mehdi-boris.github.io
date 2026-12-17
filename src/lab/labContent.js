@@ -22,16 +22,15 @@ export const lab = {
   bridges: { en: 'Bridges', fr: 'Relie' },
   bridgesSuffix: { en: 'disciplines', fr: 'disciplines' },
   whereTitle: { en: 'Where I met it', fr: 'Où je l’ai rencontré' },
-  teaserTitle: { en: 'Curious how physics leads to insurance?', fr: "Curieux de savoir comment la physique mène à l'assurance ?" },
+  teaserTitle: {
+    en: 'Curious how physics leads to insurance, and what I built along the way?',
+    fr: "Curieux de savoir comment la physique mène à l'assurance, et ce que j'ai construit en chemin ?",
+  },
   teaserBody: {
-    en: 'Open the Curio Lab, an interactive map of the ideas that connect my disciplines.',
-    fr: 'Ouvrez le Curio Lab, une carte interactive des idées qui relient mes disciplines.',
+    en: 'Open the Curio Lab: an interactive map of the ideas that connect my disciplines, and of the personal projects they led to.',
+    fr: 'Ouvrez le Curio Lab : une carte interactive des idées qui relient mes disciplines, et des projets personnels qui en sont nés.',
   },
   teaserCta: { en: 'Enter the Lab', fr: 'Entrer dans le Lab' },
-  teaserProjects: {
-    en: 'You will also find my projects there: Curio Snack, a two-minute daily science app, my home-made electronics and the modelling tool born from my master thesis.',
-    fr: 'Vous y trouverez aussi mes projets : Curio Snack, une app de science en deux minutes par jour, mes circuits électroniques faits maison et l\u2019outil de modélisation né de mon mémoire.',
-  },
   projectsKicker: { en: 'What I built with it', fr: "Ce que j'en ai fait" },
   projectsTitle: { en: 'Projects', fr: 'Projets' },
   projectsLabel: { en: 'Related projects', fr: 'Projets liés' },

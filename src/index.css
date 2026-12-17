@@ -1778,3 +1778,287 @@ textarea {
     padding-bottom: 14px;
   }
 }
+
+/* ---------- Skills: a particle detector ---------- */
+.skills-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 28px;
+  background:
+    radial-gradient(ellipse at 25% 50%, rgba(139, 123, 255, 0.1), transparent 55%),
+    var(--bg-elev);
+}
+.detector {
+  position: relative;
+}
+.detector > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.det-layer {
+  fill: none;
+  stroke: rgba(160, 180, 220, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.det-axis {
+  stroke: rgba(160, 180, 220, 0.18);
+  stroke-width: 1;
+}
+.det-cell {
+  fill: rgba(255, 255, 255, 0.035);
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 0.6;
+  transition: fill 0.35s ease;
+}
+.detector.is-live .det-cell.is-hit {
+  fill: rgba(251, 191, 36, 0.28);
+}
+.detector.has-active .det-cell.is-hit {
+  fill: var(--c);
+  opacity: 0.55;
+}
+.det-vertex {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px #fff);
+}
+
+/* Beams and collision */
+.det-beam {
+  fill: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+.det-flash {
+  fill: rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Tracks */
+.det-track {
+  cursor: pointer;
+}
+.det-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+}
+.det-line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.85;
+  transition: opacity 0.25s ease, stroke-width 0.25s ease;
+}
+.det-end {
+  fill: var(--c);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.detector.is-live .det-line {
+  stroke-dashoffset: 0;
+}
+.detector.is-live .det-end {
+  opacity: 0.9;
+}
+.detector.has-active .det-track:not(.is-active) .det-line,
+.detector.has-active .det-track:not(.is-active) .det-end {
+  opacity: 0.15;
+}
+.det-track.is-active .det-line {
+  stroke-width: 3.2;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--c));
+}
+.det-track.is-active .det-end {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detector.is-live .det-beam-l {
+    animation: beam-l 0.9s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+  }
+  .detector.is-live .det-beam-r {
+    animation: beam-r 0.9s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+  }
+  .detector.is-live .det-flash {
+    animation: det-flash 0.7s ease-out 0.85s both;
+  }
+  .detector.is-live .det-line {
+    animation: det-draw 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d) both;
+  }
+  .detector.is-live .det-end {
+    animation: det-end 0.4s ease var(--d) both;
+    animation-delay: calc(var(--d) + 0.7s);
+  }
+}
+@keyframes beam-l {
+  0% {
+    transform: translateX(-215px);
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+@keyframes beam-r {
+  0% {
+    transform: translateX(215px);
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+@keyframes det-flash {
+  0% {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes det-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes det-end {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* Read-out and replay */
+.det-readout {
+  display: grid;
+  gap: 2px;
+  min-height: 46px;
+  margin-top: 6px;
+  text-align: center;
+}
+.det-readout span {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.det-readout strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+.det-readout strong.is-idle {
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.det-readout em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.det-replay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(10, 13, 20, 0.6);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.det-replay:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* The skills as text, grouped and coloured like their tracks */
+.skills-legend {
+  display: grid;
+  gap: 22px;
+}
+.skills-legend-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+.skills-legend-group .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+.skills-legend .chips li {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.skills-legend .chips button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.skills-legend .chips button:hover,
+.skills-legend .chips button:focus-visible,
+.skills-legend .chips button.is-active {
+  border-color: var(--c);
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .skills-lab {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .detector {
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}

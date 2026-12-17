@@ -431,13 +431,6 @@
   align-items: center;
   gap: 6px;
 }
-.lab-teaser .lab-teaser-projects {
-  margin-top: 10px;
-  padding-left: 12px;
-  border-left: 2px solid rgba(251, 191, 36, 0.6);
-  font-size: 0.92rem;
-  color: #c9ced6;
-}
 @media (min-width: 1000px) {
   .lab-projects .projects-grid {
     grid-template-columns: repeat(3, 1fr);
