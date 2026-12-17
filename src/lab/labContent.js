@@ -275,7 +275,14 @@ export const projects = [
       fr: "Une application de micro-apprentissage gamifiée : chaque jour, un « snack » de science de deux minutes avec trois cartes courtes, un quiz et un fun fact. 100 snacks dans 8 univers, séries, badges et révision espacée. Elle est accompagnée d'une chaîne YouTube Shorts qui approfondit chaque sujet.",
     },
     tags: ['React Native', 'Expo', 'Firebase', { en: 'Video production', fr: 'Production vidéo' }],
-    links: [{ label: 'YouTube', url: 'https://www.youtube.com/@CurioSnackOfficial' }],
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.curiosnack.app' },
+      { label: 'YouTube', url: 'https://www.youtube.com/@CurioSnackOfficial' },
+    ],
+    qr: {
+      src: 'curio-snack-qr.png',
+      label: { en: 'Scan to get the app on Google Play', fr: "Scannez pour installer l'app sur Google Play" },
+    },
     disciplines: ['sharing', 'code', 'physics'],
     accent: 'amber',
   },

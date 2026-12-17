@@ -400,6 +400,12 @@ const LabProjects = ({ onSelect }) => {
                 ))}
               </div>
             )}
+            {p.qr && (
+              <figure className="project-qr">
+                <img src={`${process.env.PUBLIC_URL}/${p.qr.src}`} alt="" width="104" height="104" loading="lazy" />
+                <figcaption>{t(p.qr.label)}</figcaption>
+              </figure>
+            )}
           </Reveal>
         ))}
       </div>
